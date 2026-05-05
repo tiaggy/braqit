@@ -9,7 +9,7 @@ top-level packages (`presentation`, `domain`, `infrastructure`).
 
 ### Requirements
 
-- **Java 21** (or newer)
+- **Java 25** (course requirement — JDK 25 GA or newer)
 - **Maven 3.9+** (a local copy lives at `../tools/maven/`)
 - **Docker Desktop** (for the Postgres container)
 
@@ -228,9 +228,3 @@ not access the database."
 mvn test           # unit tests (bracket sizing, BYEs, round-robin pairing count, score regex, filter regex)
 mvn clean package  # produces fat JAR
 ```
-
-## Project documentation
-
-- `VISION.md` — submission Vision document (course-template structure)
-- `DOCUMENTATION.md` — full technical documentation, Onion layers, concurrency strategy, security model, self-evaluation against the 12 mandatory VAVA items
-- `docs/` — PlantUML sources for component + ArchiMate diagrams
