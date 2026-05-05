@@ -1,0 +1,19 @@
+target/
+*.class
+logs/
+tournament.db
+tournament.db-journal
+*.iml
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+test-tmp/
+export.xml
+
+# Submission artifacts (kept local)
+docs/
+DOCUMENTATION.md
+VISION.md
