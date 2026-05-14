@@ -23,6 +23,8 @@ import me.tiaggy.braqit.presentation.score.ScoreEntryDialog;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.AncestorEvent;
+import javax.swing.event.AncestorListener;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.HashMap;
@@ -56,6 +58,10 @@ public class TournamentDetailPanel extends JPanel {
     private final JTable registeredTable;
 
     private Tournament current;
+
+    private static final int OBJECTION_POLL_MS = 5000;
+    private Timer objectionPollTimer;
+    private Set<Long> lastObjectedIds = Set.of();
 
     public TournamentDetailPanel(User user,
                                  TournamentUseCase tournaments,
@@ -98,6 +104,40 @@ public class TournamentDetailPanel extends JPanel {
 
         tabs = new JTabbedPane();
         add(tabs, BorderLayout.CENTER);
+
+        addAncestorListener(new AncestorListener() {
+            @Override public void ancestorAdded(AncestorEvent e)   { startObjectionPolling(); }
+            @Override public void ancestorRemoved(AncestorEvent e) { stopObjectionPolling(); }
+            @Override public void ancestorMoved(AncestorEvent e)   { }
+        });
+    }
+
+    private void startObjectionPolling() {
+        if (objectionPollTimer != null && objectionPollTimer.isRunning()) return;
+        objectionPollTimer = new Timer(OBJECTION_POLL_MS, e -> pollObjectionChanges());
+        objectionPollTimer.start();
+    }
+
+    private void stopObjectionPolling() {
+        if (objectionPollTimer != null) {
+            objectionPollTimer.stop();
+            objectionPollTimer = null;
+        }
+    }
+
+    private void pollObjectionChanges() {
+        if (current == null) return;
+        try {
+            Set<Long> pendingNow = new HashSet<>();
+            for (MatchObjection o : objections.findByTournament(current.getId())) {
+                if (o.getStatus() == ObjectionStatus.PENDING) pendingNow.add(o.getMatchId());
+            }
+            if (!pendingNow.equals(lastObjectedIds)) {
+                rebuildTabs();
+            }
+        } catch (RuntimeException ignored) {
+            // Transient DB hiccup — try again on the next tick.
+        }
     }
 
     private JPanel buildHeader() {
@@ -196,9 +236,11 @@ public class TournamentDetailPanel extends JPanel {
             for (MatchObjection o : objections.findByTournament(current.getId())) {
                 if (o.getStatus() == ObjectionStatus.PENDING) objectedIds.add(o.getMatchId());
             }
+            lastObjectedIds = objectedIds;
             bracketView.update(byRound, current.getFormat(), playerNames, objectedIds);
             tabs.addTab(I18n.t("bracket.title"), wrap(new JScrollPane(bracketView)));
         } else {
+            lastObjectedIds = Set.of();
             populateRegistered();
             tabs.addTab(I18n.t("tournament.players.registered"), wrap(new JScrollPane(registeredTable)));
         }

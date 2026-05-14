@@ -14,7 +14,6 @@ import java.time.LocalDateTime;
 public class Player {
     private Long id;
     private String fullName;
-    private String fideId;
     private Integer rating;
     private String country;
     private String email;

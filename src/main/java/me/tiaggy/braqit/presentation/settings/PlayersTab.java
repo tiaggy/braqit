@@ -138,7 +138,6 @@ public class PlayersTab extends JPanel {
                                           : players.findById(playerId).orElse(Player.builder().fullName("").build());
 
         JTextField name    = new JTextField(current.getFullName(), 24);
-        JTextField fide    = new JTextField(orEmpty(current.getFideId()), 12);
         JTextField country = new JTextField(orEmpty(current.getCountry()), 4);
         JTextField phone   = new JTextField(orEmpty(current.getPhone()), 16);
         JTextField iban    = new JTextField(orEmpty(current.getIban()), 28);
@@ -148,10 +147,9 @@ public class PlayersTab extends JPanel {
         g.insets = new Insets(4, 4, 4, 4);
         g.fill = GridBagConstraints.HORIZONTAL;
         addPair(form, g, 0, I18n.t("player.field.name"),    name);
-        addPair(form, g, 1, I18n.t("player.field.fide"),    fide);
-        addPair(form, g, 2, I18n.t("player.field.country"), country);
-        addPair(form, g, 3, I18n.t("player.field.phone"),   phone);
-        addPair(form, g, 4, I18n.t("player.field.iban"),    iban);
+        addPair(form, g, 1, I18n.t("player.field.country"), country);
+        addPair(form, g, 2, I18n.t("player.field.phone"),   phone);
+        addPair(form, g, 3, I18n.t("player.field.iban"),    iban);
 
         int ok = JOptionPane.showConfirmDialog(this, form,
                 playerId == null ? I18n.t("common.add") : I18n.t("common.edit"),
@@ -161,13 +159,11 @@ public class PlayersTab extends JPanel {
         try {
             String n = name.getText().trim();
             if (n.isBlank()) throw new IllegalArgumentException(I18n.t("player.field.name"));
-            if (!Validators.isFideId(fide.getText().trim())) throw new IllegalArgumentException(I18n.t("player.invalid.fide"));
             if (!Validators.isCountry(country.getText().trim())) throw new IllegalArgumentException(I18n.t("player.invalid.country"));
             if (!Validators.isPhone(phone.getText().trim())) throw new IllegalArgumentException(I18n.t("player.invalid.phone"));
             if (!Validators.isIban(iban.getText().trim())) throw new IllegalArgumentException(I18n.t("player.invalid.iban"));
 
             current.setFullName(n);
-            current.setFideId(blankToNull(fide.getText().trim()));
             current.setCountry(blankToNull(country.getText().trim().toUpperCase()));
             current.setPhone(blankToNull(phone.getText().trim()));
             current.setIban(blankToNull(iban.getText().trim()));

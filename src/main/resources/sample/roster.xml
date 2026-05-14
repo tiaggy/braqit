@@ -2,21 +2,18 @@
 <roster sport="chess">
   <player>
     <fullName>Veselin Topalov</fullName>
-    <fideId>2900084</fideId>
     <country>BG</country>
     <phone>+359 2 0001</phone>
     <iban>BG80BNBG96611020345678</iban>
   </player>
   <player>
     <fullName>Viswanathan Anand</fullName>
-    <fideId>5000017</fideId>
     <country>IN</country>
     <phone>+91 11 0002</phone>
     <iban>IN12345678901234567890</iban>
   </player>
   <player>
     <fullName>Veselin Ivanov</fullName>
-    <fideId>2912345</fideId>
     <country>SK</country>
     <phone>+421 2 0004</phone>
     <iban>SK0202000000001234567893</iban>

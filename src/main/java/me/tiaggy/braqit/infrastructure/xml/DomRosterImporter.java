@@ -51,7 +51,6 @@ public class DomRosterImporter implements RosterImporter {
             if (node.getNodeType() != Node.ELEMENT_NODE) continue;
             Element e = (Element) node;
             String fullName = textOf(e, "fullName");
-            String fideId   = textOf(e, "fideId");
             String country  = textOf(e, "country");
             String phone    = textOf(e, "phone");
             String iban     = textOf(e, "iban");
@@ -60,14 +59,13 @@ public class DomRosterImporter implements RosterImporter {
                 log.warn("Skipping player with no fullName at index {}", i);
                 continue;
             }
-            if (!Validators.isFideId(fideId) || !Validators.isCountry(country)
+            if (!Validators.isCountry(country)
                     || !Validators.isPhone(phone) || !Validators.isIban(iban)) {
                 log.warn("Skipping player {} — invalid field", fullName);
                 continue;
             }
             Player p = Player.builder()
                     .fullName(fullName)
-                    .fideId(fideId)
                     .country(country == null ? null : country.toUpperCase())
                     .phone(phone)
                     .iban(iban)

@@ -127,7 +127,7 @@ public class JdbcMatchRepository implements me.tiaggy.braqit.domain.port.MatchRe
                                   Long refereeUserId, java.time.LocalDateTime playedAt) {
         String sql = "UPDATE matches SET score_text = ?, winner_id = ?, status = 'COMPLETED', "
                 + "played_at = ?, referee_user_id = ? "
-                + "WHERE id = ? AND status IN ('SCHEDULED', 'IN_PROGRESS')";
+                + "WHERE id = ? AND status IN ('SCHEDULED', 'IN_PROGRESS', 'COMPLETED')";
         try (Connection c = ds.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, scoreText);

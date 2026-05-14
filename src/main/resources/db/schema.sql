@@ -3,12 +3,13 @@
 CREATE TABLE IF NOT EXISTS players (
     id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name   TEXT NOT NULL,
-    fide_id     TEXT,
     country     TEXT,
     phone       TEXT,
     iban        TEXT,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE players DROP COLUMN IF EXISTS fide_id;
 
 CREATE TABLE IF NOT EXISTS users (
     id                          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

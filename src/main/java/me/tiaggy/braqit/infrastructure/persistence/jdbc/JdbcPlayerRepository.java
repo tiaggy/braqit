@@ -19,7 +19,7 @@ public class JdbcPlayerRepository implements me.tiaggy.braqit.domain.port.Player
 
     private static final Logger log = LoggerFactory.getLogger(JdbcPlayerRepository.class);
 
-    private static final String COLS = "id, full_name, fide_id, country, phone, iban, created_at";
+    private static final String COLS = "id, full_name, country, phone, iban, created_at";
 
     private final DataSource ds;
 
@@ -55,7 +55,7 @@ public class JdbcPlayerRepository implements me.tiaggy.braqit.domain.port.Player
     }
 
     public long insert(Player p) {
-        String sql = "INSERT INTO players(full_name, fide_id, country, phone, iban) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO players(full_name, country, phone, iban) VALUES (?, ?, ?, ?)";
         try (Connection c = ds.getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             bind(ps, p);
@@ -71,11 +71,11 @@ public class JdbcPlayerRepository implements me.tiaggy.braqit.domain.port.Player
     }
 
     public void update(Player p) {
-        String sql = "UPDATE players SET full_name = ?, fide_id = ?, country = ?, phone = ?, iban = ? WHERE id = ?";
+        String sql = "UPDATE players SET full_name = ?, country = ?, phone = ?, iban = ? WHERE id = ?";
         try (Connection c = ds.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             bind(ps, p);
-            ps.setLong(6, p.getId());
+            ps.setLong(5, p.getId());
             ps.executeUpdate();
         } catch (SQLException e) {
             log.error("update failed for {}", p.getId(), e);
@@ -96,10 +96,9 @@ public class JdbcPlayerRepository implements me.tiaggy.braqit.domain.port.Player
 
     private void bind(PreparedStatement ps, Player p) throws SQLException {
         ps.setString(1, p.getFullName());
-        ps.setString(2, p.getFideId());
-        ps.setString(3, p.getCountry());
-        ps.setString(4, p.getPhone());
-        ps.setString(5, p.getIban());
+        ps.setString(2, p.getCountry());
+        ps.setString(3, p.getPhone());
+        ps.setString(4, p.getIban());
     }
 
     private Player map(ResultSet rs) throws SQLException {
@@ -107,7 +106,6 @@ public class JdbcPlayerRepository implements me.tiaggy.braqit.domain.port.Player
         return Player.builder()
                 .id(rs.getLong("id"))
                 .fullName(rs.getString("full_name"))
-                .fideId(rs.getString("fide_id"))
                 .country(rs.getString("country"))
                 .phone(rs.getString("phone"))
                 .iban(rs.getString("iban"))

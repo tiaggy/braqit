@@ -1,17 +1,17 @@
-INSERT INTO players (full_name, fide_id, country, phone, iban) VALUES
-  ('Magnus Carlsen',         '1503014',  'NO', '+47 900 11 111', 'NO9386011117947'),
-  ('Hikaru Nakamura',        '2016192',  'US', '+1 555 0102',    'US12345678901234'),
-  ('Fabiano Caruana',        '2020009',  'US', '+1 555 0103',    'US12345678901235'),
-  ('Ding Liren',             '8603677',  'CN', '+86 10 0105',    'CN12345678901237'),
-  ('Anish Giri',             '24116068', 'NL', '+31 20 0106',    'NL91ABNA0417164300'),
-  ('Wesley So',              '5202213',  'US', '+1 555 0107',    'US12345678901238'),
-  ('Levon Aronian',          '13300971', 'US', '+1 555 0108',    'US12345678901239'),
-  ('Alireza Firouzja',       '12573981', 'FR', '+33 1 0109',     'FR1420041010050500013M02606'),
-  ('Maxime Vachier-Lagrave', '623539',   'FR', '+33 1 0110',     'FR1420041010050500013M02607'),
-  ('Richard Rapport',        '738590',   'HU', '+36 1 0111',     'HU42117730161111101800000000'),
-  ('Jan-Krzysztof Duda',     '1170546',  'PL', '+48 22 0112',    'PL61109010140000071219812874'),
-  ('Vincent Keymer',         '12940690', 'DE', '+49 30 0113',    'DE89370400440532013000'),
-  ('Nodirbek Abdusattorov',  '14204118', 'UZ', '+998 71 0114',   'UZ12345678901240');
+INSERT INTO players (full_name, country, phone, iban) VALUES
+  ('Magnus Carlsen',         'NO', '+47 900 11 111', 'NO9386011117947'),
+  ('Hikaru Nakamura',        'US', '+1 555 0102',    'US12345678901234'),
+  ('Fabiano Caruana',        'US', '+1 555 0103',    'US12345678901235'),
+  ('Ding Liren',             'CN', '+86 10 0105',    'CN12345678901237'),
+  ('Anish Giri',             'NL', '+31 20 0106',    'NL91ABNA0417164300'),
+  ('Wesley So',              'US', '+1 555 0107',    'US12345678901238'),
+  ('Levon Aronian',          'US', '+1 555 0108',    'US12345678901239'),
+  ('Alireza Firouzja',       'FR', '+33 1 0109',     'FR1420041010050500013M02606'),
+  ('Maxime Vachier-Lagrave', 'FR', '+33 1 0110',     'FR1420041010050500013M02607'),
+  ('Richard Rapport',        'HU', '+36 1 0111',     'HU42117730161111101800000000'),
+  ('Jan-Krzysztof Duda',     'PL', '+48 22 0112',    'PL61109010140000071219812874'),
+  ('Vincent Keymer',         'DE', '+49 30 0113',    'DE89370400440532013000'),
+  ('Nodirbek Abdusattorov',  'UZ', '+998 71 0114',   'UZ12345678901240');
 
 INSERT INTO tournaments (name, sport, format, start_date, end_date, location, status, organizer_user_id) VALUES
   ('Bratislava Spring Open 2026', 'CHESS', 'SINGLE_ELIMINATION', '2026-05-01', '2026-05-08', 'Bratislava, FIIT STU', 'REGISTRATION', NULL),

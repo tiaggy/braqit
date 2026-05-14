@@ -4,7 +4,6 @@ import java.util.regex.Pattern;
 
 public final class Validators {
 
-    public static final Pattern FIDE_ID = Pattern.compile("^\\d{5,9}$");
     public static final Pattern COUNTRY = Pattern.compile("^[A-Za-z]{2}$");
     public static final Pattern PHONE   = Pattern.compile("^\\+?[\\d\\s\\-()]{7,20}$");
     public static final Pattern IBAN    = Pattern.compile("^[A-Z]{2}\\d{2}[A-Z0-9]{4,30}$");
@@ -14,7 +13,6 @@ public final class Validators {
 
     private Validators() {}
 
-    public static boolean isFideId(String s)   { return s == null || s.isBlank() || FIDE_ID.matcher(s.trim()).matches(); }
     public static boolean isCountry(String s)  { return s == null || s.isBlank() || COUNTRY.matcher(s.trim()).matches(); }
     public static boolean isPhone(String s)    { return s == null || s.isBlank() || PHONE.matcher(s.trim()).matches(); }
     public static boolean isIban(String s)     { return s == null || s.isBlank() || IBAN.matcher(s.trim().replace(" ", "").toUpperCase()).matches(); }

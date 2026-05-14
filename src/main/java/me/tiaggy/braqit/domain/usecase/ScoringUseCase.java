@@ -40,7 +40,14 @@ public class ScoringUseCase {
         }
 
         if (m.getStatus() == MatchStatus.COMPLETED) {
-            throw new IllegalStateException("Match has already been scored");
+            boolean isOrganizer = caller.getRole() == Role.ORGANIZER;
+            boolean isOriginalReferee = caller.getRole() == Role.REFEREE
+                    && caller.getId() != null
+                    && caller.getId().equals(m.getRefereeUserId());
+            if (!isOrganizer && !isOriginalReferee) {
+                throw new IllegalStateException(
+                        "Only an organizer or the referee who recorded this match may re-score it");
+            }
         }
 
         String normalized = scoreText.trim();
